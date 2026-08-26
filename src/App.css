@@ -218,6 +218,127 @@
   max-width: 1180px;
 }
 
+.site {
+  min-height: 100svh;
+  background: #f7f8fa;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 28px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-brand .logo-mark {
+  width: 36px;
+  height: 36px;
+  font-size: 12px;
+}
+
+.site-brand strong {
+  font-size: 16px;
+}
+
+.site-nav nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.site-link {
+  border: 0;
+  background: transparent;
+  color: #4b5563;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.site-link.active,
+.site-link:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.site-admin {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #111827;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.site-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+}
+
+.site-hero {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.site-hero h1 {
+  margin: 0 0 8px;
+  font-size: 36px;
+  letter-spacing: -0.6px;
+}
+
+.site-hero p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 16px;
+}
+
+.site-form {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.public-tickets {
+  margin-top: 20px;
+}
+
+.login-back {
+  display: block;
+  margin-top: 18px;
+}
+
 .login-page {
   min-height: 100svh;
   display: grid;
@@ -464,6 +585,27 @@ textarea {
 .primary {
   background: #1d4ed8;
   color: #fff;
+}
+
+.danger {
+  background: #dc2626;
+  color: #fff;
+}
+
+.sil-btn {
+  border: 0;
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sil-btn:hover {
+  background: #fecaca;
 }
 
 .secondary {
@@ -728,6 +870,7 @@ textarea {
   .split-grid,
   .form .row,
   .detail,
+  .form-row,
   .form.inline,
   .bar-row {
     grid-template-columns: 1fr;

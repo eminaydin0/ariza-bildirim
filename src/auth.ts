@@ -1,58 +1,37 @@
-export type Rol = 'admin' | 'kullanici'
+import db from './data/db.json'
 
 export type Oturum = {
   kullaniciAdi: string
-  rol: Rol
   ad: string
   soyad: string
-  tel: string
-  tc: string
 }
 
-export const DEMO_HESAPLAR: Array<Oturum & { sifre: string }> = [
-  {
-    kullaniciAdi: 'admin',
-    sifre: '1234',
-    rol: 'admin',
-    ad: 'Admin',
-    soyad: 'Yetkili',
-    tel: '',
-    tc: '',
-  },
-  {
-    kullaniciAdi: 'ahmet',
-    sifre: '1234',
-    rol: 'kullanici',
-    ad: 'Ahmet',
-    soyad: 'Yılmaz',
-    tel: '05321234567',
-    tc: '12345678901',
-  },
-  {
-    kullaniciAdi: 'ayse',
-    sifre: '1234',
-    rol: 'kullanici',
-    ad: 'Ayşe',
-    soyad: 'Demir',
-    tel: '05419876543',
-    tc: '10987654321',
-  },
-]
+type KayitliKullanici = {
+  kullaniciAdi: string
+  sifre: string
+  ad: string
+  soyad: string
+}
 
+const KULLANICILAR = db.kullanicilar as KayitliKullanici[]
 const OTURUM_KEY = 'ariza-oturum'
 
+export const DEMO_ADMIN = KULLANICILAR[0] ?? {
+  kullaniciAdi: 'admin',
+  sifre: '1234',
+  ad: 'Selim',
+  soyad: 'Karaca',
+}
+
 export function girisYap(kullaniciAdi: string, sifre: string) {
-  const hesap = DEMO_HESAPLAR.find(
-    (h) => h.kullaniciAdi === kullaniciAdi.trim().toLowerCase() && h.sifre === sifre,
+  const hesap = KULLANICILAR.find(
+    (k) => k.kullaniciAdi === kullaniciAdi.trim().toLowerCase() && k.sifre === sifre,
   )
   if (!hesap) return null
   const oturum: Oturum = {
     kullaniciAdi: hesap.kullaniciAdi,
-    rol: hesap.rol,
     ad: hesap.ad,
     soyad: hesap.soyad,
-    tel: hesap.tel,
-    tc: hesap.tc,
   }
   sessionStorage.setItem(OTURUM_KEY, JSON.stringify(oturum))
   return oturum
@@ -62,7 +41,13 @@ export function oturumuOku(): Oturum | null {
   try {
     const raw = sessionStorage.getItem(OTURUM_KEY)
     if (!raw) return null
-    return JSON.parse(raw) as Oturum
+    const parsed = JSON.parse(raw) as Oturum
+    const gecerli = KULLANICILAR.some((k) => k.kullaniciAdi === parsed.kullaniciAdi)
+    if (!gecerli) {
+      sessionStorage.removeItem(OTURUM_KEY)
+      return null
+    }
+    return parsed
   } catch {
     return null
   }

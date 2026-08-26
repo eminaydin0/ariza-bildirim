@@ -1,9 +1,7 @@
 import type { ReactNode, SVGProps } from 'react'
 import type { Oturum } from './auth'
 
-export type AdminSayfa = 'ozet' | 'talepler' | 'detay' | 'rapor'
-export type KullaniciSayfa = 'ozet' | 'yeni' | 'takip' | 'detay' | 'profil'
-export type Sayfa = AdminSayfa | KullaniciSayfa
+export type Sayfa = 'ozet' | 'talepler' | 'detay' | 'rapor'
 
 type Props = {
   oturum: Oturum
@@ -13,29 +11,19 @@ type Props = {
   children: ReactNode
 }
 
-type IconName = 'home' | 'inbox' | 'plus' | 'list' | 'chart' | 'user' | 'logout'
+type IconName = 'home' | 'inbox' | 'chart' | 'logout'
 
-const ADMIN_MENU: Array<{ id: AdminSayfa; etiket: string; icon: IconName }> = [
+const MENU: Array<{ id: Exclude<Sayfa, 'detay'>; etiket: string; icon: IconName }> = [
   { id: 'ozet', etiket: 'Özet', icon: 'home' },
   { id: 'talepler', etiket: 'Talepler', icon: 'inbox' },
   { id: 'rapor', etiket: 'Rapor', icon: 'chart' },
 ]
 
-const KULLANICI_MENU: Array<{ id: KullaniciSayfa; etiket: string; icon: IconName }> = [
-  { id: 'ozet', etiket: 'Özet', icon: 'home' },
-  { id: 'yeni', etiket: 'Yeni talep', icon: 'plus' },
-  { id: 'takip', etiket: 'Taleplerim', icon: 'list' },
-  { id: 'profil', etiket: 'Profil', icon: 'user' },
-]
-
-export const SAYFA_BASLIK: Record<Sayfa, string> = {
+const BASLIK: Record<Sayfa, string> = {
   ozet: 'Özet',
   talepler: 'Talepler',
   detay: 'Talep detayı',
   rapor: 'Rapor',
-  yeni: 'Yeni talep',
-  takip: 'Taleplerim',
-  profil: 'Profil',
 }
 
 function Icon({ name, ...props }: { name: IconName } & SVGProps<SVGSVGElement>) {
@@ -67,22 +55,6 @@ function Icon({ name, ...props }: { name: IconName } & SVGProps<SVGSVGElement>) 
       </svg>
     )
   }
-  if (name === 'plus') {
-    return (
-      <svg {...common}>
-        <circle cx="12" cy="12" r="8.5" />
-        <path d="M12 8.5v7M8.5 12h7" />
-      </svg>
-    )
-  }
-  if (name === 'list') {
-    return (
-      <svg {...common}>
-        <path d="M9 7h11M9 12h11M9 17h11" />
-        <path d="M5 7h.01M5 12h.01M5 17h.01" />
-      </svg>
-    )
-  }
   if (name === 'chart') {
     return (
       <svg {...common}>
@@ -90,14 +62,6 @@ function Icon({ name, ...props }: { name: IconName } & SVGProps<SVGSVGElement>) 
         <path d="M7 16v-5" />
         <path d="M12 16V8" />
         <path d="M17 16v-8" />
-      </svg>
-    )
-  }
-  if (name === 'user') {
-    return (
-      <svg {...common}>
-        <circle cx="12" cy="8" r="3.5" />
-        <path d="M5 19a7 7 0 0 1 14 0" />
       </svg>
     )
   }
@@ -115,9 +79,7 @@ function basHarfler(ad: string, soyad: string) {
 }
 
 export function Layout({ oturum, sayfa, onSayfa, onCikis, children }: Props) {
-  const menu = oturum.rol === 'admin' ? ADMIN_MENU : KULLANICI_MENU
-  const aktif =
-    sayfa === 'detay' ? (oturum.rol === 'admin' ? 'talepler' : 'takip') : sayfa
+  const aktif = sayfa === 'detay' ? 'talepler' : sayfa
 
   return (
     <div className="app-layout">
@@ -126,13 +88,13 @@ export function Layout({ oturum, sayfa, onSayfa, onCikis, children }: Props) {
           <span className="logo-mark">AB</span>
           <div>
             <p className="brand">Arıza Bildirim</p>
-            <span className="role-pill">{oturum.rol === 'admin' ? 'Yönetici' : 'Kullanıcı'}</span>
+            <span className="role-pill">Yönetici</span>
           </div>
         </div>
 
         <p className="nav-label">Menü</p>
         <nav className="sidebar-nav">
-          {menu.map((item) => (
+          {MENU.map((item) => (
             <button
               key={item.id}
               type="button"
@@ -165,8 +127,8 @@ export function Layout({ oturum, sayfa, onSayfa, onCikis, children }: Props) {
       <div className="content">
         <header className="page-head">
           <div>
-            <p className="crumb">{oturum.rol === 'admin' ? 'Admin paneli' : 'Kullanıcı paneli'}</p>
-            <h1>{SAYFA_BASLIK[sayfa]}</h1>
+            <p className="crumb">Admin paneli</p>
+            <h1>{BASLIK[sayfa]}</h1>
           </div>
         </header>
         <div className="page-body">{children}</div>

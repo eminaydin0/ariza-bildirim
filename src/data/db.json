@@ -1,0 +1,133 @@
+{
+  "kullanicilar": [
+    {
+      "kullaniciAdi": "admin",
+      "sifre": "1234",
+      "ad": "Selim",
+      "soyad": "Karaca",
+      "unvan": "Teknik müdür"
+    }
+  ],
+  "talepler": [
+    {
+      "id": "ARZ-1001",
+      "ad": "Emre",
+      "soyad": "Koç",
+      "tel": "05324112784",
+      "tc": "38291047206",
+      "aciklama": "Kadıköy Moda Caddesi No:24 Daire 7. Asansör 2 gündür kat arasında duruyor, kapı açılmıyor.",
+      "durum": "alindi",
+      "cozum": "",
+      "olusturmaTarihi": "2026-08-25T09:12:00.000Z",
+      "guncellemeTarihi": "2026-08-25T09:12:00.000Z"
+    },
+    {
+      "id": "ARZ-1002",
+      "ad": "Elif",
+      "soyad": "Aydın",
+      "tel": "05419873421",
+      "tc": "19485726350",
+      "aciklama": "Çankaya 4. Cadde 18/3. Bodrum kattaki ana vanadan su kaçıyor, alt daireye sızıyor.",
+      "durum": "islemde",
+      "cozum": "Tesisatçı yönlendirildi. Vana değişimi için parça bekleniyor, 27 Ağustos’ta tamamlanması planlandı.",
+      "olusturmaTarihi": "2026-08-24T14:40:00.000Z",
+      "guncellemeTarihi": "2026-08-26T08:20:00.000Z"
+    },
+    {
+      "id": "ARZ-1003",
+      "ad": "Hasan",
+      "soyad": "Öztürk",
+      "tel": "05551124890",
+      "tc": "57382910410",
+      "aciklama": "Bornova Evka-3 otopark katında aydınlatma yanmıyor. Gece giriş çıkış güvenli değil.",
+      "durum": "cozuldu",
+      "cozum": "Arızalı armatürler değiştirildi, 12 adet LED lamba takıldı. Aydınlatma test edildi.",
+      "olusturmaTarihi": "2026-08-20T11:05:00.000Z",
+      "guncellemeTarihi": "2026-08-22T16:45:00.000Z"
+    },
+    {
+      "id": "ARZ-1004",
+      "ad": "Zeynep",
+      "soyad": "Şahin",
+      "tel": "05337654120",
+      "tc": "26194857350",
+      "aciklama": "Ümraniye Atakent Mah. 12. Sokak No:9. Kombi basınca göre kapanıyor, ev ısınmıyor.",
+      "durum": "inceleniyor",
+      "cozum": "Servis kaydı açıldı. Cihaz marka/model bilgisi için kullanıcıyla görüşülecek.",
+      "olusturmaTarihi": "2026-08-23T18:22:00.000Z",
+      "guncellemeTarihi": "2026-08-24T10:05:00.000Z"
+    },
+    {
+      "id": "ARZ-1005",
+      "ad": "Murat",
+      "soyad": "Çelik",
+      "tel": "05075561233",
+      "tc": "84726193000",
+      "aciklama": "Seyhan, Gülbahçesi Sitesi B Blok. Jeneratör test çalışmasında devreye girmiyor.",
+      "durum": "islemde",
+      "cozum": "Akü voltajı düşük çıktı. Yeni akü siparişi verildi, montaj yarın.",
+      "olusturmaTarihi": "2026-08-22T08:47:00.000Z",
+      "guncellemeTarihi": "2026-08-25T13:10:00.000Z"
+    },
+    {
+      "id": "ARZ-1006",
+      "ad": "Fatma",
+      "soyad": "Yıldız",
+      "tel": "05321289045",
+      "tc": "61573928450",
+      "aciklama": "Nilüfer Odunluk Mah. Çınar Sok. No:5. Çatı oluğundan yağmur suyu daire balkonuna akıyor.",
+      "durum": "alindi",
+      "cozum": "",
+      "olusturmaTarihi": "2026-08-26T07:31:00.000Z",
+      "guncellemeTarihi": "2026-08-26T07:31:00.000Z"
+    },
+    {
+      "id": "ARZ-1007",
+      "ad": "Burak",
+      "soyad": "Arslan",
+      "tel": "05446902311",
+      "tc": "92837461550",
+      "aciklama": "Keçiören Etlik, 15. Cadde 42/11. Prizlerden elektrik kaçağı kokusu geliyor, sigorta atıyor.",
+      "durum": "inceleniyor",
+      "cozum": "Elektrikçi bugün 16:00’da yerinde kontrol yapacak.",
+      "olusturmaTarihi": "2026-08-25T12:18:00.000Z",
+      "guncellemeTarihi": "2026-08-25T15:40:00.000Z"
+    },
+    {
+      "id": "ARZ-1008",
+      "ad": "Hatice",
+      "soyad": "Doğan",
+      "tel": "05334817602",
+      "tc": "35016284762",
+      "aciklama": "Karşıyaka Bostanlı, 2036 Sokak No:6. Hidrofor sürekli çalışıyor, su basıncı dalgalı.",
+      "durum": "cozuldu",
+      "cozum": "Hidrofor basınç şalteri arızalıydı, yenisi takıldı. Sistem normal basınca alındı.",
+      "olusturmaTarihi": "2026-08-18T09:55:00.000Z",
+      "guncellemeTarihi": "2026-08-19T17:20:00.000Z"
+    },
+    {
+      "id": "ARZ-1009",
+      "ad": "Cem",
+      "soyad": "Acar",
+      "tel": "05539804417",
+      "tc": "76194820502",
+      "aciklama": "Maltepe Bağlarbaşı, Gülsuyu Cad. No:31 Daire 4. Kapı zili ve diafon çalışmıyor.",
+      "durum": "alindi",
+      "cozum": "",
+      "olusturmaTarihi": "2026-08-26T10:04:00.000Z",
+      "guncellemeTarihi": "2026-08-26T10:04:00.000Z"
+    },
+    {
+      "id": "ARZ-1010",
+      "ad": "Ayşe",
+      "soyad": "Kılıç",
+      "tel": "05326571988",
+      "tc": "41928375672",
+      "aciklama": "Gaziantep Şahinbey, Karataş Mah. 83012 nolu sokak. Doğalgaz kombisinde hata kodu E-01, sıcak su gelmiyor.",
+      "durum": "islemde",
+      "cozum": "Yetkili servis randevusu 26 Ağustos 14:30’a alındı. Kullanıcıya bilgi verildi.",
+      "olusturmaTarihi": "2026-08-21T16:12:00.000Z",
+      "guncellemeTarihi": "2026-08-25T11:28:00.000Z"
+    }
+  ]
+}

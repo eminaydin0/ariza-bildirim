@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { durumSinifi, formatTarih } from './format'
 import type { Sayfa } from './Layout'
-import { talepGuncelle, useTalepler } from './store'
+import { talepGuncelle, talepSil, useTalepler } from './store'
 import { DURUM_ETIKET, DURUMLAR, type ArizaTalebi, type Durum } from './types'
 
 const FILTRELER: Array<{ id: 'hepsi' | Durum; etiket: string }> = [
@@ -30,6 +30,10 @@ function sayilar(talepler: ArizaTalebi[]) {
   }
 }
 
+function silmeyiOnayla(id: string, adSoyad: string) {
+  return window.confirm(`${id} — ${adSoyad} talebini silmek istiyor musunuz?`)
+}
+
 function TalepTablosu({
   liste,
   onAc,
@@ -51,6 +55,7 @@ function TalepTablosu({
             <th>Telefon</th>
             <th>Durum</th>
             <th>Tarih</th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
@@ -65,6 +70,18 @@ function TalepTablosu({
                 <span className={durumSinifi(t.durum)}>{DURUM_ETIKET[t.durum]}</span>
               </td>
               <td>{formatTarih(t.olusturmaTarihi)}</td>
+              <td>
+                <button
+                  type="button"
+                  className="sil-btn"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    if (silmeyiOnayla(t.id, `${t.ad} ${t.soyad}`)) talepSil(t.id)
+                  }}
+                >
+                  Sil
+                </button>
+              </td>
             </tr>
           ))}
         </tbody>
@@ -194,6 +211,13 @@ function Detay({ talepId, onSayfa }: Pick<Props, 'talepId' | 'onSayfa'>) {
     setKayitMesaji('Güncelleme kaydedildi.')
   }
 
+  function sil() {
+    if (!talepId || !talep) return
+    if (!silmeyiOnayla(talepId, `${talep.ad} ${talep.soyad}`)) return
+    talepSil(talepId)
+    onSayfa('talepler')
+  }
+
   return (
     <div className="panel">
       <button type="button" className="text-btn" onClick={() => onSayfa('talepler')}>
@@ -259,9 +283,14 @@ function Detay({ talepId, onSayfa }: Pick<Props, 'talepId' | 'onSayfa'>) {
               placeholder="Yapılan işlemi yazın"
             />
           </label>
-          <button type="button" className="primary" onClick={kaydet}>
-            Kaydet
-          </button>
+          <div className="actions">
+            <button type="button" className="primary" onClick={kaydet}>
+              Kaydet
+            </button>
+            <button type="button" className="danger" onClick={sil}>
+              Talebi sil
+            </button>
+          </div>
           {kayitMesaji ? <p className="ok">{kayitMesaji}</p> : null}
         </section>
       </div>

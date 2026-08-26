@@ -1,49 +1,12 @@
 import { useSyncExternalStore } from 'react'
+import db from './data/db.json'
 import type { ArizaTalebi, Durum } from './types'
 
-const KEY = 'ariza-bildirim-talepler'
+const KEY = 'ariza-bildirim-db-v1'
 const listeners = new Set<() => void>()
+const KAYITLAR = db.talepler as ArizaTalebi[]
 
-const ORNEKLER: ArizaTalebi[] = [
-  {
-    id: 'ARZ-1001',
-    ad: 'Ahmet',
-    soyad: 'Yılmaz',
-    tel: '05321234567',
-    tc: '12345678901',
-    aciklama: 'Binadaki asansör 2 gündür çalışmıyor, kapı kat arasında sıkışıyor.',
-    durum: 'alindi',
-    cozum: '',
-    olusturmaTarihi: '2026-08-25T09:12:00.000Z',
-    guncellemeTarihi: '2026-08-25T09:12:00.000Z',
-  },
-  {
-    id: 'ARZ-1002',
-    ad: 'Ayşe',
-    soyad: 'Demir',
-    tel: '05419876543',
-    tc: '10987654321',
-    aciklama: 'Bodrum kattaki su vanasından kaçak var, daireye su sızıyor.',
-    durum: 'islemde',
-    cozum: 'Tesisatçı yönlendirildi, vananın değiştirilmesi bekleniyor.',
-    olusturmaTarihi: '2026-08-24T14:40:00.000Z',
-    guncellemeTarihi: '2026-08-26T08:20:00.000Z',
-  },
-  {
-    id: 'ARZ-1003',
-    ad: 'Mehmet',
-    soyad: 'Kaya',
-    tel: '05551112233',
-    tc: '11122233344',
-    aciklama: 'Otopark aydınlatması yanmıyor, gece güvenlik sorunu oluşuyor.',
-    durum: 'cozuldu',
-    cozum: 'Arızalı armatürler değiştirildi, aydınlatma tekrar çalışıyor.',
-    olusturmaTarihi: '2026-08-20T11:05:00.000Z',
-    guncellemeTarihi: '2026-08-22T16:45:00.000Z',
-  },
-]
-
-let snapshot: ArizaTalebi[] = ORNEKLER
+let snapshot: ArizaTalebi[] = KAYITLAR
 
 function emit() {
   listeners.forEach((fn) => fn())
@@ -53,13 +16,13 @@ function loadFromStorage(): ArizaTalebi[] {
   try {
     const raw = localStorage.getItem(KEY)
     if (!raw) {
-      localStorage.setItem(KEY, JSON.stringify(ORNEKLER))
-      return ORNEKLER
+      localStorage.setItem(KEY, JSON.stringify(KAYITLAR))
+      return KAYITLAR
     }
     const parsed = JSON.parse(raw) as ArizaTalebi[]
-    return Array.isArray(parsed) ? parsed : ORNEKLER
+    return Array.isArray(parsed) ? parsed : KAYITLAR
   } catch {
-    return ORNEKLER
+    return KAYITLAR
   }
 }
 
@@ -94,14 +57,17 @@ function subscribe(callback: () => void) {
 }
 
 export function useTalepler() {
-  return useSyncExternalStore(subscribe, getSnapshot, () => ORNEKLER)
+  return useSyncExternalStore(subscribe, getSnapshot, () => KAYITLAR)
 }
 
 export function talepEkle(
   veri: Omit<ArizaTalebi, 'id' | 'durum' | 'cozum' | 'olusturmaTarihi' | 'guncellemeTarihi'>,
 ) {
   const list = snapshot
-  const sira = 1000 + list.length + 1
+  const numaralar = list
+    .map((t) => Number(t.id.replace(/\D/g, '')))
+    .filter((n) => Number.isFinite(n))
+  const sira = Math.max(1000, ...numaralar) + 1
   const now = new Date().toISOString()
   const yeni: ArizaTalebi = {
     ...veri,
@@ -123,4 +89,8 @@ export function talepGuncelle(id: string, durum: Durum, cozum: string) {
         : t,
     ),
   )
+}
+
+export function talepSil(id: string) {
+  write(snapshot.filter((t) => t.id !== id))
 }
